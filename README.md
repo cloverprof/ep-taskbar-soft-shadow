@@ -8,17 +8,15 @@ Built for Windows 11 setups running ExplorerPatcher's Windows 10 taskbar (`ep_ta
 
 - **柔化微阴影渲染（亮壁纸清晰、暗壁纸隐形）**：将任务栏文字（动态跳秒时钟、窗口标题）与纯白单色托盘图标绘制到独立 32-bpp 离屏位图（`kPad = 4`），经 1px 软八角扩张、`[1, 2, 1]` 分离高斯模糊与 `+1px` 垂直微偏移合成阴影，100% 保留前景主体像素（`srcA == 255` 原样不动）。
 - **智能图标过滤与彩边净化**：仅为纯白单色托盘图标（网络、音量、电池、操作中心、隐藏托盘折叠箭头 `^` 及 `中`/`英` 输入法指示器）补充柔化底影，自动中和 `InputSwitch.dll` 文字图标的 ClearType 蓝橙子像素彩边，并跳过 Chrome、文件夹、Clash 等自带色彩或深色描边的应用图标。
-- **内置零轮询任务栏全透明**：通过 Hook `SetWindowCompositionAttribute` 事件驱动维持 `Shell_TrayWnd` 与 `Shell_SecondaryTrayWnd` 的 `ACCENT_ENABLE_TRANSPARENTGRADIENT` 全透明状态（待机 0% CPU），可直接接管并替代传统 `Private.BlurClear.exe` 的高频后台轮询进程。
+- **内置零轮询任务栏全透明**：通过 Hook `SetWindowCompositionAttribute` 事件驱动维持 `Shell_TrayWnd` 与 `Shell_SecondaryTrayWnd` 的 `ACCENT_ENABLE_TRANSPARENTGRADIENT` 全透明状态（待机 0% CPU），无需额外常驻外部高频轮询透明进程。
 - **200 ms 无感热更新**：基于 `FindFirstChangeNotificationW` 监听工作目录下的 `taskbar_shadow_worker.dll` 与 `settings.ini`，调参或重编译后约 200 ms 自动在 `explorer.exe` 内完成热替换与重绘，无需反复打开 Windhawk 重新编译。
 
 ## 环境依赖与致谢 / Environment & Acknowledgments
 
 - **[Windhawk](https://github.com/ramensoftware/windhawk)**：运行时函数 Hook 与插件宿主框架。
 - **[ExplorerPatcher](https://github.com/valinet/ExplorerPatcher)**：在 Windows 11 上恢复并提供自定义 Windows 10 风格任务栏（`ep_taskbar`）。
-- **任务栏与资源管理器透明美化**：
-  - **`Private.BlurClear.exe`（BlurClear）**：原机开机自启的任务栏全透明独立小工具（2017 年发布的闭源轻量程序，无官方 GitHub 仓库），为本项目的透明任务栏场景原型；本项目已内置零轮询透明逻辑可直接替代其后台循环进程。
-  - **[ExplorerBlurMica](https://github.com/Maplespe/ExplorerBlurMica)**：同机搭配使用的资源管理器透明 / Acrylic / Mica 美化开源项目。
-  - **[TranslucentTB](https://github.com/TranslucentTB/TranslucentTB)**：同生态主流开源任务栏透明美化工具（可在 `settings.ini` 中将 `keepTransparent` 设为 `0` 以交由外部透明工具接管）。
+- **[TranslucentTB](https://github.com/TranslucentTB/TranslucentTB)**：Windows 10 / 11 开源轻量任务栏透明美化工具（本项目内置零轮询全透明可独立运行，也可在 `settings.ini` 中将 `keepTransparent` 设为 `0` 交由 TranslucentTB 接管）。
+- **[ExplorerBlurMica](https://github.com/Maplespe/ExplorerBlurMica)**：同环境搭配使用的资源管理器透明 / Acrylic / Mica 美化开源项目。
 
 ## 目录结构 / Repository Layout
 
