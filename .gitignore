@@ -1,0 +1,15 @@
+# Local Windhawk portable extraction & offline installers
+/Windhawk/
+windhawk_setup*.exe
+
+# Live hot-reload DLL copies mapped by explorer.exe
+/runtime/
+
+# One-off local helper scripts & build intermediates
+Launch_Windhawk_CopyMod.ps1
+启动Windhawk并复制Mod代码.cmd
+*.o
+*.obj
+*.pdb
+*.tmp
+*.log
