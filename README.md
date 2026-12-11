@@ -4,6 +4,8 @@
 
 Built for Windows 11 setups running ExplorerPatcher's Windows 10 taskbar (`ep_taskbar`) with transparent taskbar beautification. Adds a subtle dilated Gaussian micro-shadow to taskbar text and white monochrome tray icons so they stay crisp on bright or pure-white wallpapers while remaining invisible on dark wallpapers, paired with zero-polling full taskbar transparency.
 
+![Before and After](./assets/before-after.png)
+
 ## 核心特性 / Features
 
 - **柔化微阴影渲染（亮壁纸清晰、暗壁纸隐形）**：将任务栏文字（动态跳秒时钟、窗口标题）与纯白单色托盘图标绘制到独立 32-bpp 离屏位图（`kPad = 4`），经 1px 软八角扩张、`[1, 2, 1]` 分离高斯模糊与 `+1px` 垂直微偏移合成阴影，100% 保留前景主体像素（`srcA == 255` 原样不动）。
